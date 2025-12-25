@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>超绝无暖家园定制申请 by 浅珂</title>
+    <style>
+        :root {
+            --primary-pink: #ffdae9;
+            --dark-pink: #f8a5c2;
+            --accent-gold: #f3d191;
+            --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #ffdae9 100%);
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 20px;
+            color: #5a4b4f;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 无限暖暖装饰元素 */
+        body::before {
+            content: "✨";
+            position: fixed;
+            top: 5%;
+            left: 5%;
+            font-size: 2rem;
+            opacity: 0.5;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid white;
+            box-shadow: 0 10px 30px rgba(248, 165, 194, 0.3);
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px white;
+            border-bottom: 2px dashed var(--dark-pink);
+            padding-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th {
+            background-color: var(--dark-pink);
+            color: white;
+            padding: 12px;
+            font-size: 0.9rem;
+            border: 1px solid white;
+        }
+
+        td {
+            padding: 8px;
+            border: 1px solid #ffe4ed;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* 填写项样式 */
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--primary-pink);
+            border-radius: 8px;
+            background: white;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--dark-pink);
+            box-shadow: 0 0 5px var(--dark-pink);
+        }
+
+        /* 老师填写项 */
+        .teacher-only {
+            background-color: #f3f0ff !important;
+            border: 1px solid #d1d1f7;
+            position: relative;
+        }
+
+        .teacher-only::placeholder {
+            font-size: 0.7rem;
+            color: #9e9ecb;
+        }
+
+        .btn-container {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-save {
+            background: var(--dark-pink);
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #e6679a;
+            transform: translateY(-2px);
+        }
+
+        .note {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>✨ 超绝无暖家园定制申请 by 浅珂 ✨</h1>
+        
+        <table id="customTable">
+            <thead>
+                <tr>
+                    <th style="width: 60px;">设计顺序</th>
+                    <th>QQ 群 ID</th>
+                    <th>家园名称</th>
+                    <th>作业进度</th>
+                    <th>家园进度</th>
+                    <th>家园开始时间<br><small>(老师填写)</small></th>
+                    <th>用时(小时)<br><small>(老师填写)</small></th>
+                    <th>收费定制</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                </tbody>
+        </table>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-save" onclick="exportData()">💾 导出数据 (F12控制台查看)</button>
+        <button style="background: white; color: #d63384; border: 1px solid #d63384;" onclick="window.print()">🖨️ 打印/保存PDF</button>
+    </div>
+    
+    <p class="note">* 提示：带有淡紫色背景的列建议由老师统一录入。</p>
+
+    <script>
+        const tableBody = document.getElementById('tableBody');
+
+        // 生成20行
+        for (let i = 1; i <= 20; i++) {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><input type="number" placeholder="${i}"></td>
+                <td><input type="text" placeholder="请输入QQ群"></td>
+                <td><input type="text" placeholder="家园名"></td>
+                <td>
+                    <select>
+                        <option value="无作业">无作业</option>
+                        <option value="未完成">未完成</option>
+                        <option value="已完成">已完成</option>
+                    </select>
+                </td>
+                <td>
+                    <select>
+                        <option value="未开始">未开始</option>
+                        <option value="进行中">进行中</option>
+                        <option value="收尾中">收尾中</option>
+                        <option value="已完成">已完成</option>
+                    </select>
+                </td>
+                <td><input type="date" class="teacher-only"></td>
+                <td><input type="number" step="1" class="teacher-only" placeholder="整数"></td>
+                <td>
+                    <select>
+                        <option value="是">是</option>
+                        <option value="否">否</option>
+                    </select>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        }
+
+        function exportData() {
+            alert("数据已尝试导出！在实际应用中，这里可以连接到您的云端数据库。目前您可以直接使用浏览器的'打印'功能保存为PDF。");
+            console.log("正在收集表单数据...");
+        }
+    </script>
+</body>
+</html>
